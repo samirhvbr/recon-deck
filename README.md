@@ -180,7 +180,7 @@ curl -sSL https://raw.githubusercontent.com/kocaemre/recon-deck/main/install.sh 
 - **Post-migration `PRAGMA integrity_check` + `foreign_key_check`** — either failing aborts boot
 - **Host-header allowlist middleware** — defends DNS-rebinding when the app is reachable on `0.0.0.0`
 - **Per-IP rate limiter** on `/api/*` — defense-in-depth for the LAN-exposure case
-- **Offline by default** — zero outbound HTTP unless the operator opts in to the GitHub release check
+- **[Offline by default](SECURITY.md#offline-guarantee-ops-03)** — automatic release checks and AI are both off. A manual **Check now** still contacts GitHub.
 
 </details>
 
@@ -190,7 +190,7 @@ curl -sSL https://raw.githubusercontent.com/kocaemre/recon-deck/main/install.sh 
 - **`/welcome` 4-step onboarding** — scope · tour · local paths · updates. Seeds the `app_state` singleton with your `local_export_dir`, `kb_user_dir`, `wordlist_base`, and the release-check toggle
 - **Replay onboarding** from `/settings → First-run` — paths preserved
 - **Sample engagement** — "Try sample" on the paste panel inserts a canned 10-port HTB-easy box marked `is_sample = true`. Header surfaces a `SAMPLE` chip + single-click Discard
-- **Notify-only update check** (opt-in) — pings `api.github.com/repos/kocaemre/recon-deck/releases/latest` once per session, toasts a "Release notes" link if a newer tag exists. Installs stay manual
+- **Notify-only update check** — automatic checks are optional. **Check now** requests release information from GitHub once without changing that preference. Installs stay manual.
 - **Desktop-only viewport guard** — `< 1280px` shows a clean "needs a wider screen" explainer
 
 </details>
@@ -244,7 +244,7 @@ Image tags: `:latest` and `:X.Y.Z` are stable; `:beta` always points at the newe
 
 ## What it is / What it is NOT
 
-**For OSCP/HTB students and solo pentesters.** Offline by default. Does not run scans — it complements AutoRecon and HackTricks. Think of it as the OSCP-flavored Obsidian for recon: same category as Obsidian, focused on post-scan workflow. An **optional, off-by-default AI co-pilot** (local-first via Ollama; OpenAI/OpenRouter only if you opt in) can explain scan output and suggest commands — with it disabled (the default) nothing leaves your machine, and **Exam Mode** turns it off with one switch for exams that forbid AI.
+**For OSCP/HTB students and solo pentesters.** Offline by default. Does not run scans — it complements AutoRecon and HackTricks. Think of it as the OSCP-flavored Obsidian for recon: same category as Obsidian, focused on post-scan workflow. An **optional, off-by-default AI co-pilot** (local-first via Ollama; OpenAI/OpenRouter only if you opt in) can explain scan output and suggest commands — **Exam Mode** turns AI off with one switch for exams that forbid AI.
 
 **It is NOT** a reporting platform, a team tool, a scanner, or a mobile app — and it never runs commands for you (the AI co-pilot only *suggests*; you run things yourself). The intent is deliberate and narrow — see [ROADMAP.md](ROADMAP.md) for the out-of-scope list.
 
@@ -358,7 +358,7 @@ Boot also takes a `VACUUM INTO 'data/recon-deck.db.backup-pre-NNNN'` snapshot be
 
 ## Upgrading
 
-Notify-only — no auto-update, no telemetry. Optional release check is opt-in at `/settings → First-run`.
+Notify-only — no auto-update, no telemetry. In `/settings → First-run`, the toggle controls automatic checks. **Check now** contacts GitHub even when the toggle is off.
 
 **Docker (easy):** the install one-liner is idempotent — re-run it to upgrade. It pulls the new image, removes the prior container (named volumes survive), and starts fresh:
 

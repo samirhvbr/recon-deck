@@ -20,7 +20,7 @@ If everything else fails, this must work: paste nmap → see cards → copy comm
 - **Performance**: 50-port scan must render in ≤1 second.
 - **Bundle size**: total assets < 2 MB.
 - **Browsers**: Chromium + Firefox (last 2 major versions). Safari best-effort.
-- **Offline**: zero outbound HTTP from the app. Resource links open externally but the tool never phones home.
+- **Offline by default**: no automatic outbound HTTP from the server with default settings. See the [offline guarantee](SECURITY.md#offline-guarantee-ops-03) for manual requests, optional services, and browser navigation.
 - **Security**: default bind `127.0.0.1`. No auth (local tool).
 - **Language**: all user-facing copy and docs in English. Commit messages, code comments, everything in English.
 - **Pace**: no deadline; quality over speed. Phases sized for nights-and-weekends feasibility.

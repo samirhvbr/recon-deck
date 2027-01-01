@@ -78,14 +78,14 @@ Stated explicitly to avoid unearned trust:
 
 ## Offline Guarantee (OPS-03)
 
-**In its default configuration, recon-deck's server process makes zero outbound HTTP requests.** Every feature that can reach the network is opt-in and OFF by default:
+**With default settings, the server makes no automatic outbound HTTP requests.** To stay offline, leave automatic release checks and AI off and avoid **Check now**.
 
 - `NEXT_TELEMETRY_DISABLED=1` is set in the Dockerfile. No usage pings, no crash reports.
-- **Update check** (`app_state.update_check`, default off) — queries the GitHub releases API only when the operator enables it; short-circuits server-side when off so the client never even fetches.
-- **AI co-pilot** (`app_state.ai_enabled`, default off) — when enabled it defaults to a **local** provider (Ollama), so scan data stays on the host; cloud providers (OpenAI/OpenRouter) are an explicit per-operator choice that shows an egress warning. All calls are server-proxied (the browser never talks to the provider directly), the API key is server-only, and **Exam Mode** (`exam_mode`) hard-disables the whole assistant.
+- **Release checks** — `app_state.update_check` (off by default) controls automatic checks. In Settings → First-run, **Check now** makes a one-time request to the GitHub releases API even when automatic checks are off. It does not change the setting. Neither type of check sends engagement data.
+- **AI co-pilot** (`app_state.ai_enabled`, default off) — the server sends AI requests to the configured endpoint. Ollama defaults to loopback. A custom endpoint can be remote even with the Ollama preset, so verify the destination before sharing sensitive data. OpenAI and OpenRouter show an egress warning. The browser does not contact the provider directly, and the server keeps the saved API key out of client responses. **Exam Mode** (`exam_mode`) disables AI independently of release checks.
 - Resource links in cards open in the user's browser (which the user already trusts) — never from the container.
 
-With the update check and AI both off (the default), the server makes no outbound requests at all. This invariant is verified today by code review. A network-sniff CI guard (running the container with an egress-blocking iptables rule and asserting zero outbound packets in the default config) is a future hardening item.
+Code review currently checks the default behavior. A CI guard that monitors network traffic during default use is a future hardening item.
 
 ---
 
