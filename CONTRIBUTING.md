@@ -92,7 +92,7 @@ resources:
    rename or delete one that has shipped.
 6. **Unknown fields are rejected.** Zod's `.strict()` mode is on every object
    schema — adding ad-hoc fields (`description`, `content`, `body`, etc.) to
-   `resources[]` will fail lint. See [Links-Only Policy](#links-only-policy)
+   `resources[]` will fail lint. See [Links-Only Policy](#links-only-policy-cc-by-sa-discipline)
    for why.
 7. **No prose copied from upstream sources.** See the next section.
 
